@@ -1,0 +1,845 @@
+/* ---- hero ---- */
+
+    .almarketo-hero {
+      padding: 100px 20px;
+      background: #000000;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .almarketo-hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .almarketo-container {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media(max-width: 991px) {
+      .almarketo-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .almarketo-actions {
+        justify-content: center;
+      }
+      .almarketo-features {
+        justify-content: center;
+      }
+    }
+
+    .almarketo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      background: rgba(99, 102, 241, 0.1);
+      color: #818cf8;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .almarketo-badge:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: #6366f1;
+      transform: translateY(-2px);
+    }
+
+    .almarketo-title {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .almarketo-title span {
+      background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .almarketo-desc {
+      font-size: 17px;
+      color: #94a3b8;
+      line-height: 1.75;
+      margin-bottom: 35px;
+    }
+
+    .almarketo-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 45px;
+    }
+
+    .almarketo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .almarketo-btn-primary {
+      background: #6366f1;
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .almarketo-btn-primary:hover {
+      background: #4f46e5;
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -5px rgba(99, 102, 241, 0.7);
+    }
+
+    .almarketo-btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .almarketo-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .almarketo-features {
+      display: flex;
+      gap: 40px;
+      padding-top: 35px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .almarketo-feature-box strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .almarketo-feature-box span {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .almarketo-visual-box {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+      transition: all 0.5s ease;
+    }
+
+    .almarketo-visual-box:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 35px 70px -15px rgba(99, 102, 241, 0.2);
+    }
+
+    .almarketo-slide-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .almarketo-slide-item.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .almarketo-slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .almarketo-slide-item.is-active img {
+      transform: scale(1.06);
+    }
+
+    .almarketo-floating-badge {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      right: 25px;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 22px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+    }
+
+    .almarketo-slide-item.is-active .almarketo-floating-badge {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .almarketo-pulse-dot {
+      width: 12px;
+      height: 12px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #10b981;
+      flex-shrink: 0;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .almarketo-floating-badge p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+  
+/* ---- services ---- */
+
+    .almarketo-services-section {
+      padding: 120px 20px;
+      background: #ffffff;
+      color: #060913;
+      position: relative;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .almarketo-services-container {
+      max-width: 1350px;
+      margin: 0 auto;
+    }
+
+    .almarketo-section-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 80px auto;
+    }
+
+    .almarketo-section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      background: rgba(99, 102, 241, 0.08);
+      color: #4f46e5;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .almarketo-section-title {
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    .almarketo-section-title span {
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .almarketo-section-desc {
+      font-size: 17px;
+      color: #4b5563;
+      line-height: 1.75;
+    }
+
+    .almarketo-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    @media(max-width: 1024px) {
+      .almarketo-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .almarketo-services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .almarketo-service-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 40px 35px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .almarketo-service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .almarketo-service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 25px 50px -15px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+    }
+
+    .almarketo-service-card:hover::before {
+      opacity: 1;
+    }
+
+    .almarketo-service-icon-box {
+      width: 64px;
+      height: 64px;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4f46e5;
+      margin-bottom: 28px;
+      transition: all 0.4s ease;
+    }
+
+    .almarketo-service-card:hover .almarketo-service-icon-box {
+      background: #4f46e5;
+      color: #ffffff;
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+      border-color: transparent;
+    }
+
+    .almarketo-service-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 15px;
+      letter-spacing: -0.01em;
+      transition: color 0.3s ease;
+    }
+
+    .almarketo-service-card:hover .almarketo-service-title {
+      color: #4f46e5;
+    }
+
+    .almarketo-service-text {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.75;
+      margin-bottom: 25px;
+      flex-grow: 1;
+    }
+
+    .almarketo-service-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 20px;
+    }
+
+    .almarketo-service-list li {
+      font-size: 14px;
+      color: #1f2937;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .almarketo-service-list li::before {
+      content: '✓';
+      color: #059669;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .almarketo-service-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4f46e5;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+
+    .almarketo-service-btn svg {
+      transition: transform 0.3s ease;
+    }
+
+    .almarketo-service-card:hover .almarketo-service-btn {
+      color: #000000;
+    }
+
+    .almarketo-service-card:hover .almarketo-service-btn svg {
+      transform: translateX(6px);
+    }
+  
+/* ---- why ---- */
+
+    .almarketo-why-section {
+      padding: 120px 20px;
+      background: #ffffff;
+      color: #000000;
+      position: relative;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .almarketo-why-container {
+      max-width: 1350px;
+      margin: 0 auto;
+    }
+
+    .almarketo-why-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 80px auto;
+    }
+
+    .almarketo-why-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      background: rgba(99, 102, 241, 0.08);
+      color: #4f46e5;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .almarketo-why-title {
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    .almarketo-why-title span {
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .almarketo-why-desc {
+      font-size: 17px;
+      color: #4b5563;
+      line-height: 1.75;
+    }
+
+    .almarketo-why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    @media(max-width: 1024px) {
+      .almarketo-why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .almarketo-why-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .almarketo-why-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 45px 35px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .almarketo-why-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .almarketo-why-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 25px 50px -15px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+    }
+
+    .almarketo-why-card:hover::before {
+      opacity: 1;
+    }
+
+    .almarketo-why-icon-box {
+      width: 64px;
+      height: 64px;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4f46e5;
+      margin-bottom: 28px;
+      transition: all 0.4s ease;
+    }
+
+    .almarketo-why-card:hover .almarketo-why-icon-box {
+      background: #4f46e5;
+      color: #ffffff;
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+      border-color: transparent;
+    }
+
+    .almarketo-why-card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 15px;
+      letter-spacing: -0.01em;
+      transition: color 0.3s ease;
+    }
+
+    .almarketo-why-card:hover .almarketo-why-card-title {
+      color: #4f46e5;
+    }
+
+    .almarketo-why-card-text {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.75;
+      margin-bottom: 25px;
+      flex-grow: 1;
+    }
+
+    .almarketo-why-stats {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 20px;
+    }
+
+    .almarketo-why-stats strong {
+      font-size: 24px;
+      font-weight: 800;
+      color: #4f46e5;
+      letter-spacing: -0.02em;
+    }
+
+    .almarketo-why-stats span {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+  
+/* ---- faq ---- */
+
+    .almarketo-faq-section {
+      padding: 140px 20px;
+      background: #000000;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .almarketo-faq-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Ambient Background Glows */
+    .almarketo-faq-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+      top: 10%;
+      right: -150px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .almarketo-faq-glow-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(147, 51, 234, 0.1) 0%, transparent 70%);
+      bottom: 10%;
+      left: -150px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .almarketo-faq-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 70px auto;
+    }
+
+    .almarketo-faq-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .almarketo-faq-title {
+      font-size: clamp(34px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .almarketo-faq-title span {
+      background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .almarketo-faq-desc {
+      font-size: 17px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* Accordion Grid */
+    .almarketo-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 80px;
+    }
+
+    .almarketo-faq-item {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+    }
+
+    .almarketo-faq-item:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      background: #111827;
+      box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.15);
+    }
+
+    .almarketo-faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 30px;
+      text-align: left;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 20px;
+      outline: none;
+      letter-spacing: -0.01em;
+    }
+
+    .almarketo-faq-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #818cf8;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .almarketo-faq-item.active .almarketo-faq-icon {
+      background: #4f46e5;
+      color: #ffffff;
+      transform: rotate(45deg);
+      border-color: transparent;
+      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .almarketo-faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+      padding: 0 30px;
+    }
+
+    .almarketo-faq-item.active .almarketo-faq-answer {
+      max-height: 250px;
+      padding: 0 30px 30px 30px;
+    }
+
+    .almarketo-faq-answer p {
+      font-size: 15px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin: 0;
+      border-top: 1px solid #1e293b;
+      padding-top: 20px;
+    }
+
+    /* Support Callout Box */
+    .almarketo-faq-footer-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 24px;
+      padding: 45px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .almarketo-faq-footer-box h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .almarketo-faq-footer-box p {
+      font-size: 15px;
+      color: #94a3b8;
+      margin: 0 auto 24px auto;
+      max-width: 500px;
+    }
+
+    .almarketo-faq-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    .almarketo-faq-email-btn:hover {
+      background: #4338ca;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.6);
+    }
+  
